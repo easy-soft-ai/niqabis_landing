@@ -1,65 +1,85 @@
+import Logo from "@/components/common/Logo";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="relative flex h-screen flex-col items-center justify-center px-4 py-4 overflow-hidden">
+      {/* Full screen background image */}
+      <div className="fixed inset-0 z-0">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/bg.jpg"
+          alt="Background"
+          fill
+          className="object-cover"
           priority
+          quality={100}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/50"></div>
+      </div>
+      
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center space-y-4 text-center max-w-4xl mx-auto">
+        <div className="mb-2">
+          <div className="mb-2 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+            <Logo width={280} height={140} />
+          </div>
+        </div>
+        
+        <div className="space-y-2">
+          <div className="relative">
+            <h1 className="font-luxury text-6xl font-normal tracking-[0.02em] text-[#d4af37] drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] sm:text-7xl md:text-8xl lg:text-9xl leading-[1.1]">
+              Coming Soon
+            </h1>
+            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-[2px] bg-gradient-to-r from-transparent via-[#ffd700] to-transparent drop-shadow-md"></div>
+          </div>
+          
+          <p className="font-luxury-serif text-2xl font-light tracking-wide text-[#f5d742] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-3xl md:text-4xl italic mt-2">
+            Designed for Your Inner Queen
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        
+        <div className="mt-4 pt-4 border-t border-[#d4af37]/50 w-full max-w-md">
+          <p className="font-luxury-serif text-sm tracking-[0.1em] text-[#ffd700] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] uppercase mb-4">
+            Something Extraordinary is on the Horizon
+          </p>
+          
+          <div className="flex items-center justify-center gap-6 mt-4">
+            <a
+              href="https://www.facebook.com/niqabisbd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#ffd700] hover:text-[#f5d742] transition-colors duration-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
+              aria-label="Visit Niqabis on Facebook"
+            >
+              <svg
+                className="w-6 h-6 sm:w-7 sm:h-7"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/niqabisbd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#ffd700] hover:text-[#f5d742] transition-colors duration-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
+              aria-label="Visit Niqabis on Instagram"
+            >
+              <svg
+                className="w-6 h-6 sm:w-7 sm:h-7"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
